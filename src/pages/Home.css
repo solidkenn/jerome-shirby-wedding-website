@@ -78,8 +78,18 @@
   font-weight: 400;
   transform: translateY(var(--hero-names-shift));
   text-shadow:
-    0 0 28px rgba(31, 54, 40, 0.7),
-    0 2px 10px rgba(12, 8, 5, 0.45);
+    -0.022em -0.022em 0 rgba(12, 8, 5, 0.82),
+    0.022em -0.022em 0 rgba(12, 8, 5, 0.82),
+    -0.022em 0.022em 0 rgba(12, 8, 5, 0.82),
+    0.022em 0.022em 0 rgba(12, 8, 5, 0.82),
+    0 0 20px rgba(12, 8, 5, 0.45),
+    0 2px 10px rgba(12, 8, 5, 0.35);
+}
+
+.hero__names .script,
+.hero__names .hero__amp {
+  -webkit-text-stroke: 0.018em rgba(12, 8, 5, 0.88);
+  paint-order: stroke fill;
 }
 
 /* Global .fade-up resets transform to 0 after its animation — override for hero names */
