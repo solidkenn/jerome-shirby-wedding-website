@@ -34,17 +34,17 @@
 }
 
 .countdown__ring-track {
-  stroke: var(--sage);
-  opacity: 0.28;
+  stroke: #c4a574;
+  opacity: 0.42;
 }
 
 .countdown__ring-progress {
-  stroke: var(--sage-light);
+  stroke: #e8d5a3;
   transition: stroke-dashoffset 0.9s linear;
 }
 
 .countdown__unit:last-child .countdown__ring-progress {
-  stroke: #d7a3a8;
+  stroke: #b0894a;
 }
 
 .countdown__disc {
@@ -53,12 +53,18 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at 50% 38%, #fff, var(--ivory) 55%, var(--sage-pale));
-  color: var(--hunter-deep);
+  background: radial-gradient(
+    circle at 50% 32%,
+    #faf0d4 0%,
+    #e8d5a3 48%,
+    #c4a574 78%,
+    #a67c3d 100%
+  );
+  color: #3a2414;
   box-shadow:
-    inset 0 0 0 1px rgba(47, 79, 58, 0.08),
-    0 14px 28px -16px rgba(0, 0, 0, 0.7);
+    inset 0 2px 6px rgba(255, 248, 230, 0.45),
+    inset 0 -3px 8px rgba(58, 36, 20, 0.35),
+    0 14px 28px -12px rgba(0, 0, 0, 0.65);
 }
 
 .countdown__value {
@@ -69,6 +75,7 @@
   line-height: 1;
   height: 1em;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(255, 248, 230, 0.35);
 }
 
 .countdown__digit {
@@ -107,7 +114,8 @@
   font-size: 0.68rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  opacity: 0.85;
+  color: #e8d5a3;
+  opacity: 0.9;
 }
 
 .countdown__done {

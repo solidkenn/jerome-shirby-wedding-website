@@ -77,8 +77,8 @@ export default function Home() {
       <section id="countdown" className="section section--dark countdown-section">
         <div className="container text-center">
           <p className="eyebrow">Save the date</p>
-          <h2 className="countdown-section__title">
-            <span className="script">Counting down</span> to {shortDate}
+          <h2 className="countdown-section__title script">
+            Counting down to {shortDate}
           </h2>
           <Countdown />
         </div>
