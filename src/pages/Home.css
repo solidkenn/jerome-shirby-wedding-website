@@ -482,9 +482,23 @@
   margin-right: 0.12em;
 }
 
+@media (max-width: 1024px) {
+  .hero__crest {
+    padding-bottom: 7.5rem;
+  }
+
+  .hero__invite {
+    margin-top: 2.65rem;
+  }
+}
+
 @media (max-width: 768px) {
   .hero__crest {
-    padding-bottom: 5rem;
+    padding-bottom: 6.75rem;
+  }
+
+  .hero__invite {
+    margin-top: 3.1rem;
   }
 
   .hero {
@@ -509,7 +523,11 @@
 
 @media (max-width: 480px) {
   .hero__crest {
-    padding-bottom: 4.25rem;
+    padding-bottom: 6.25rem;
+  }
+
+  .hero__invite {
+    margin-top: 3.35rem;
   }
 
   .hero__place {
