@@ -113,7 +113,7 @@
   }
 
   .hero-crest {
-    width: min(19rem, 66vw);
+    width: min(22.5rem, 78vw);
   }
 }
 
@@ -128,7 +128,7 @@
   }
 
   .hero-crest {
-    width: min(16.5rem, 70vw);
+    width: min(20rem, 88vw);
     opacity: 0.9;
   }
 }
