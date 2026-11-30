@@ -16,43 +16,29 @@ function goldGradient(id) {
 }
 
 export function HeroCoupleCrest() {
-  const clip = 'hero-crest-clip'
-  const cx = 200
-  const cy = 200
-  const innerR = 132
-
   return (
-    <svg className="hero-crest" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-      <defs>
-        <clipPath id={clip}>
-          <circle cx={cx} cy={cy} r={innerR} />
-        </clipPath>
-      </defs>
-
-      <circle cx={cx} cy={cy} r={innerR} fill="#140e0c" fillOpacity="0.55" />
-
-      <g clipPath={`url(#${clip})`}>
-        <image
-          href={SILHOUETTE_SRC}
-          x={-55}
-          y={-86}
-          width={584}
-          height={584}
-          preserveAspectRatio="xMidYMid slice"
-          opacity="0.94"
+    <div className="hero-crest" aria-hidden="true">
+      <div className="hero-crest__inner">
+        <img
+          className="hero-crest__photo"
+          src={SILHOUETTE_SRC}
+          alt=""
+          width={528}
+          height={528}
+          decoding="async"
+          draggable={false}
         />
-      </g>
-
-      <image
+      </div>
+      <img
         className="hero-crest__wreath"
-        href={WREATH_SRC}
-        x={-36}
-        y={-36}
+        src={WREATH_SRC}
+        alt=""
         width={472}
         height={472}
-        preserveAspectRatio="xMidYMid meet"
+        decoding="async"
+        draggable={false}
       />
-    </svg>
+    </div>
   )
 }
 
