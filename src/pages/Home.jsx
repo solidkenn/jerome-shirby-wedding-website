@@ -4,6 +4,8 @@ import FilmStrip from '../components/FilmStrip.jsx'
 import AddToCalendar from '../components/AddToCalendar.jsx'
 import Countdown from '../components/Countdown.jsx'
 import { HeroDivider } from '../components/HeroDecor.jsx'
+import HeroMeteorShower from '../components/HeroMeteorShower.jsx'
+import HeroStarfield from '../components/HeroStarfield.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import './Home.css'
 
@@ -33,10 +35,12 @@ export default function Home() {
         <div className="hero__bg" aria-hidden="true">
           <span className="hero__orb hero__orb--sage" />
           <span className="hero__orb hero__orb--merlot" />
+          <HeroMeteorShower />
         </div>
 
         <div className="container hero__content">
           <div className="hero__crest">
+            <HeroStarfield />
             <h1 className="hero__names fade-up">
               <span className="script">{couple.groom}</span>
               <span className="hero__amp">&amp;</span>

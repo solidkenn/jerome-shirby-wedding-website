@@ -1,0 +1,38 @@
+.hero-stars {
+  position: absolute;
+  inset: -0.75rem -6% -1.25rem;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-stars__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8e8, #e8d5a3 55%, #c4a574);
+  box-shadow: 0 0 5px rgba(232, 213, 163, 0.65);
+  opacity: 0.35;
+  transform: translate(-50%, -50%);
+  animation-name: heroStarTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes heroStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stars__dot {
+    animation: none;
+    opacity: 0.45;
+  }
+}
