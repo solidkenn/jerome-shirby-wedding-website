@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { couple, weddingDate, events, rsvpDeadline } from '../data/wedding.js'
+import { couple, weddingDate, events, isRsvpOpen, rsvpDeadline, rsvpOpensLabel } from '../data/wedding.js'
 import FilmStrip from '../components/FilmStrip.jsx'
 import AddToCalendar from '../components/AddToCalendar.jsx'
 import Countdown from '../components/Countdown.jsx'
@@ -64,9 +64,13 @@ export default function Home() {
               </Link>
               <AddToCalendar className="btn btn--light" />
             </div>
-            <Link to="/rsvp" className="btn btn--primary hero__actions-rsvp">
-              RSVP
-            </Link>
+            {isRsvpOpen() ? (
+              <Link to="/rsvp" className="btn btn--primary hero__actions-rsvp">
+                RSVP
+              </Link>
+            ) : (
+              <p className="hero__rsvp-soon">Online RSVP will be enabled on {rsvpOpensLabel}.</p>
+            )}
           </div>
         </div>
 
@@ -145,9 +149,15 @@ export default function Home() {
           <p className="lead" style={{ marginInline: 'auto' }}>
             We are saving you a seat. Let us know if you can make it so we can plan the perfect celebration.
           </p>
-          <Link to="/rsvp" className="btn btn--primary">
-            RSVP now
-          </Link>
+          {isRsvpOpen() ? (
+            <Link to="/rsvp" className="btn btn--primary">
+              RSVP now
+            </Link>
+          ) : (
+            <p className="lead" style={{ marginInline: 'auto' }}>
+              Online RSVP will be enabled on {rsvpOpensLabel}.
+            </p>
+          )}
         </div>
       </section>
     </>

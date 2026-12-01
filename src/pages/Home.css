@@ -171,6 +171,22 @@
   width: min(100%, 17.5rem);
 }
 
+.hero__rsvp-soon {
+  align-self: center;
+  width: min(100%, 19rem);
+  margin: 0;
+  padding: 0.85rem 1.15rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.9rem, 2.4vw, 1.02rem);
+  line-height: 1.45;
+  color: var(--sage-light);
+  border: 1px solid rgba(201, 211, 189, 0.45);
+  border-radius: 999px;
+  background: rgba(12, 8, 5, 0.18);
+}
+
 .hero__scroll {
   position: absolute;
   bottom: 1.5rem;

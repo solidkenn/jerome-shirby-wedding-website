@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { couple, rsvpDeadline, rsvpEndpoint, weddingDate } from '../data/wedding.js'
+import {
+  couple,
+  isRsvpOpen,
+  rsvpDeadline,
+  rsvpEndpoint,
+  rsvpOpensLabel,
+  weddingDate,
+} from '../data/wedding.js'
 import { initialRsvpFromInviteSearch } from '../lib/rsvpInvite.js'
 import { lookupGuests, normalizeGuestName } from '../lib/rsvpLookup.js'
 import { useGuestNameLookup } from '../lib/useGuestNameLookup.js'
@@ -169,6 +176,36 @@ export default function Rsvp() {
 
   const attending = form.attending === 'yes'
   const plusGuestCount = attending ? Math.max(0, Number(form.guests) - 1) : 0
+
+  if (!isRsvpOpen()) {
+    return (
+      <>
+        <PageHero
+          eyebrow="RSVP"
+          title="Online RSVP coming soon"
+          subtitle={`The RSVP form will be enabled on ${rsvpOpensLabel}.`}
+        />
+        <section className="section">
+          <div className="container rsvp">
+            <div className="rsvp__closed card fade-up">
+              <Ornament />
+              <p className="rsvp__intro-text rsvp__closed-lead">
+                We are preparing the online RSVP experience. Please check back on{' '}
+                <strong>{rsvpOpensLabel}</strong> to respond here.
+              </p>
+              <p className="rsvp__intro-text">
+                Until then, you may reach out using the contact numbers on the{' '}
+                <Link to="/details">Details</Link> page.
+              </p>
+              <Link to="/" className="btn btn--ghost">
+                Back to home
+              </Link>
+            </div>
+          </div>
+        </section>
+      </>
+    )
+  }
 
   return (
     <>

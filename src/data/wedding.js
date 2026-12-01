@@ -17,6 +17,20 @@ export const weddingDate = new Date(2027, 1, 21, 14, 0, 0)
 
 export const rsvpDeadline = new Date(2026, 11, 30)
 
+/** Online RSVP form unlocks at local midnight on this date (month is 0-indexed). */
+export const rsvpOpensAt = new Date(2026, 11, 5)
+
+export function isRsvpOpen(now = new Date()) {
+  const openAt = new Date(rsvpOpensAt.getFullYear(), rsvpOpensAt.getMonth(), rsvpOpensAt.getDate())
+  return now >= openAt
+}
+
+export const rsvpOpensLabel = rsvpOpensAt.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+})
+
 export const venueHall = "Arturo's Hall"
 
 const fourHillsVenue = 'Four Hills Villas and Events Place'

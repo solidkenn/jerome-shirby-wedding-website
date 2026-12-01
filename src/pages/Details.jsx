@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import {
   events,
+  isRsvpOpen,
   palette,
   dressCode,
   rsvpInfo,
   giftsMessage,
+  rsvpOpensLabel,
   venueHall,
   weddingDate,
 } from '../data/wedding.js'
@@ -47,9 +49,15 @@ export default function Details() {
               ))}
             </ul>
             <div className="details-card__actions">
-              <Link to="/rsvp" className="btn btn--primary">
-                RSVP online
-              </Link>
+              {isRsvpOpen() ? (
+                <Link to="/rsvp" className="btn btn--primary">
+                  RSVP online
+                </Link>
+              ) : (
+                <p className="details-card__text">
+                  Online RSVP will be enabled on {rsvpOpensLabel}.
+                </p>
+              )}
             </div>
           </div>
         </div>
