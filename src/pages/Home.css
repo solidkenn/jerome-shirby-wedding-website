@@ -54,22 +54,16 @@
 }
 
 .hero__crest {
-  --hero-stack-shift: 1.25rem;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   width: min(100%, 52rem);
   margin-inline: auto;
-  padding-bottom: 10.25rem;
-}
-
-.hero__crest .hero-crest {
-  top: calc(50% - 1.1rem + var(--hero-stack-shift));
 }
 
 .hero__names {
-  --hero-names-shift: calc(0.5em + var(--hero-stack-shift));
+  --hero-names-shift: 0;
   position: relative;
   z-index: 1;
   display: flex;
@@ -123,7 +117,7 @@
 }
 
 .hero__invite {
-  margin-top: 3.35rem;
+  margin-top: 1.75rem;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1.15rem, 2.4vw, 1.5rem);
@@ -483,27 +477,7 @@
   margin-right: 0.12em;
 }
 
-@media (max-width: 1024px) {
-  .hero__crest {
-    --hero-stack-shift: 1.5rem;
-    padding-bottom: 7.5rem;
-  }
-
-  .hero__invite {
-    margin-top: 4.35rem;
-  }
-}
-
 @media (max-width: 768px) {
-  .hero__crest {
-    --hero-stack-shift: 1.75rem;
-    padding-bottom: 6.75rem;
-  }
-
-  .hero__invite {
-    margin-top: 5rem;
-  }
-
   .hero {
     padding: calc(6rem + env(safe-area-inset-top)) 0 5.5rem;
   }
@@ -525,15 +499,6 @@
 }
 
 @media (max-width: 480px) {
-  .hero__crest {
-    --hero-stack-shift: 2rem;
-    padding-bottom: 6.25rem;
-  }
-
-  .hero__invite {
-    margin-top: 5.35rem;
-  }
-
   .hero__place {
     font-size: 0.75rem;
     letter-spacing: 0.1em;

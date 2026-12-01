@@ -3,7 +3,7 @@ import { couple, weddingDate, events, rsvpDeadline } from '../data/wedding.js'
 import FilmStrip from '../components/FilmStrip.jsx'
 import AddToCalendar from '../components/AddToCalendar.jsx'
 import Countdown from '../components/Countdown.jsx'
-import HeroDecor, { HeroCoupleCrest, HeroDivider } from '../components/HeroDecor.jsx'
+import { HeroDivider } from '../components/HeroDecor.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import './Home.css'
 
@@ -33,12 +33,10 @@ export default function Home() {
         <div className="hero__bg" aria-hidden="true">
           <span className="hero__orb hero__orb--sage" />
           <span className="hero__orb hero__orb--merlot" />
-          <HeroDecor />
         </div>
 
         <div className="container hero__content">
           <div className="hero__crest">
-            <HeroCoupleCrest />
             <h1 className="hero__names fade-up">
               <span className="script">{couple.groom}</span>
               <span className="hero__amp">&amp;</span>
