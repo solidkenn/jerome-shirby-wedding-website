@@ -36,6 +36,15 @@ export default function Home() {
           <span className="hero__orb hero__orb--sage" />
           <span className="hero__orb hero__orb--merlot" />
           <HeroMeteorShower />
+          <img
+            className="hero-couple-watch"
+            src="/decor/couple-sitting-pointing.png"
+            alt=""
+            width={1152}
+            height={864}
+            decoding="async"
+            draggable={false}
+          />
         </div>
 
         <div className="container hero__content">

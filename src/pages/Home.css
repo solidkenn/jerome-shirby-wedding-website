@@ -43,6 +43,38 @@
   left: -140px;
 }
 
+.hero-couple-watch {
+  position: absolute;
+  left: max(0rem, env(safe-area-inset-left));
+  bottom: 0;
+  width: min(24rem, 46vw);
+  height: auto;
+  transform-origin: 18% 88%;
+  opacity: 0.9;
+  pointer-events: none;
+  user-select: none;
+  animation: couplePointSky 5.6s ease-in-out infinite;
+}
+
+@keyframes couplePointSky {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-8px) rotate(2.5deg);
+  }
+  70% {
+    transform: translateY(-3px) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-couple-watch {
+    animation: none;
+  }
+}
+
 .hero__content {
   position: relative;
   z-index: 1;
@@ -508,6 +540,10 @@
     height: 300px;
   }
 
+  .hero-couple-watch {
+    width: min(16rem, 58vw);
+  }
+
   .hero__place {
     max-width: 30ch;
     line-height: 1.6;
@@ -515,6 +551,10 @@
 }
 
 @media (max-width: 480px) {
+  .hero-couple-watch {
+    width: min(13.5rem, 62vw);
+  }
+
   .hero__place {
     font-size: 0.75rem;
     letter-spacing: 0.1em;
