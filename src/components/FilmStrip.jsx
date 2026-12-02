@@ -3,6 +3,8 @@ import { buildFilmStripGallery } from '../data/wedding.js'
 import './FilmStrip.css'
 
 const MOBILE_STRIP_MQ = '(max-width: 480px)'
+/** Only the leftmost tiles are visible at load; avoid ~100MB of concurrent full-size JPEGs. */
+const EAGER_TILE_COUNT = 8
 
 function useIsMobileStrip() {
   const [mobile, setMobile] = useState(false)
@@ -31,9 +33,9 @@ function TileGrid({ images, decorative = false }) {
             <img
               src={img.src}
               alt={decorative ? '' : img.alt}
-              loading={decorative ? 'lazy' : 'eager'}
+              loading={!decorative && i < EAGER_TILE_COUNT ? 'eager' : 'lazy'}
               decoding="async"
-              fetchPriority={decorative ? 'low' : 'high'}
+              fetchPriority={!decorative && i < EAGER_TILE_COUNT ? 'high' : 'low'}
               draggable={false}
             />
           </figure>

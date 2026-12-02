@@ -281,10 +281,11 @@ export const entourage = {
   flowerGirls: ['Rianne Gerrica L. Chua'],
 }
 
-// Background music (file in public/music/). FLAC: best in Chrome/Firefox; some iOS versions prefer MP3.
-const musicFile = "Elvis Presley - Can't Help Falling In Love.flac"
+// Background music (public/music/). Use MP3 on the site — smaller and reliable on Vercel/mobile (FLAC ~19MB can error on deploy).
+const musicFile = "Elvis Presley - Can't Help Falling In Love.mp3"
 export const backgroundMusic = {
   src: `/music/${encodeURIComponent(musicFile)}`,
+  type: 'audio/mpeg',
   title: "Can't Help Falling in Love",
   artist: 'Elvis Presley',
 }

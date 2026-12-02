@@ -44,6 +44,8 @@ export default function BackgroundMusic() {
 
   const startFromDoor = useCallback(() => {
     setUnlocked(true)
+    const audio = audioRef.current
+    if (audio) audio.load()
     if (readPausedPreference()) {
       setPaused(true)
       return
@@ -81,11 +83,13 @@ export default function BackgroundMusic() {
     <>
       <audio
         ref={audioRef}
-        src={backgroundMusic.src}
         loop
-        preload="metadata"
+        preload="none"
         onCanPlay={() => setReady(true)}
-      />
+        onLoadedData={() => setReady(true)}
+      >
+        <source src={backgroundMusic.src} type={backgroundMusic.type} />
+      </audio>
       {unlocked && (
         <button
           type="button"
