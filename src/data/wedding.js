@@ -166,6 +166,14 @@ function gallerySrc(filename) {
   return `/gallery/${encodeURIComponent(filename)}`
 }
 
+function galleryStripSrc(filename) {
+  return `/gallery/strip/${encodeURIComponent(filename)}`
+}
+
+function galleryThumbSrc(filename) {
+  return `/gallery/thumbs/${encodeURIComponent(filename)}`
+}
+
 const galleryAltByFile = {
   '20221223_112828.jpg': 'Jerome and Shirby, December 2022',
   '20240728_153016.jpg': 'Jerome and Shirby, summer 2024',
@@ -216,6 +224,7 @@ const galleryPhotos = galleryFiles.map(({ file, tall }) => ({
 
 export const gallery = orderGalleryPhotos(galleryPhotos).map(({ file, alt, tall }) => ({
   src: gallerySrc(file),
+  thumbSrc: galleryThumbSrc(file),
   alt,
   ...(tall ? { tall: true } : {}),
 }))
@@ -226,7 +235,7 @@ export function buildFilmStripGallery(variant = 'desktop') {
       ? packFilmStripWithPortraitSpans(galleryPhotos)
       : packFilmStripDesktop(galleryPhotos)
   return packed.map(({ file, alt, stripTall, gridColumn, gridRow, rowSpan }) => ({
-    src: gallerySrc(file),
+    src: galleryStripSrc(file),
     alt,
     stripTall: Boolean(stripTall),
     ...(gridColumn ? { placement: { gridColumn, gridRow: `${gridRow} / span ${rowSpan}` } } : {}),

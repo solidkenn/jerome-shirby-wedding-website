@@ -41,7 +41,7 @@ export default function Gallery() {
             {gallery.map((img, i) => (
               <li className={img.tall ? 'gallery__item gallery__item--tall' : 'gallery__item'} key={img.src}>
                 <button className="gallery__btn" onClick={() => setActive(i)} aria-label={`Open photo ${i + 1} of ${gallery.length}`}>
-                  <img src={img.src} alt="" loading="lazy" />
+                  <img src={img.thumbSrc} alt="" loading="lazy" decoding="async" />
                 </button>
               </li>
             ))}
