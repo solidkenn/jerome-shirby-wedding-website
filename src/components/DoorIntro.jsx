@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { couple, weddingDate } from '../data/wedding.js'
-import { requestBackgroundMusic } from '../lib/musicEvents.js'
+import { requestBackgroundMusic, requestMusicPreload } from '../lib/musicEvents.js'
 import './DoorIntro.css'
 
 const dateLabel = weddingDate.toLocaleDateString('en-US', {
@@ -121,6 +121,10 @@ export default function DoorIntro() {
   }, [])
 
   useEffect(() => {
+    if (phase === 'lit') requestMusicPreload()
+  }, [phase])
+
+  useEffect(() => {
     const lock = phase !== 'gone'
     document.documentElement.classList.toggle('door-intro-lock', lock)
     document.body.classList.toggle('door-intro-lock', lock)
@@ -168,6 +172,10 @@ export default function DoorIntro() {
       <button
         type="button"
         className="door-intro__skip"
+        onPointerDown={(event) => {
+          event.stopPropagation()
+          requestMusicPreload()
+        }}
         onClick={(event) => {
           event.stopPropagation()
           beginOpen()

@@ -7,7 +7,9 @@ const MOBILE_STRIP_MQ = '(max-width: 480px)'
 const EAGER_TILE_COUNT = 8
 
 function useIsMobileStrip() {
-  const [mobile, setMobile] = useState(false)
+  const [mobile, setMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(MOBILE_STRIP_MQ).matches,
+  )
 
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_STRIP_MQ)
@@ -20,7 +22,26 @@ function useIsMobileStrip() {
   return mobile
 }
 
-function TileGrid({ images, decorative = false }) {
+function useDoorIntroDone() {
+  const [done, setDone] = useState(
+    () =>
+      typeof document === 'undefined' ||
+      !document.documentElement.classList.contains('door-intro-lock'),
+  )
+
+  useEffect(() => {
+    const sync = () =>
+      setDone(!document.documentElement.classList.contains('door-intro-lock'))
+    sync()
+    const obs = new MutationObserver(sync)
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => obs.disconnect()
+  }, [])
+
+  return done
+}
+
+function TileGrid({ images, decorative = false, mediaReady }) {
   return (
     <ul className="film-tileset" aria-hidden={decorative || undefined}>
       {images.map((img, i) => (
@@ -31,7 +52,7 @@ function TileGrid({ images, decorative = false }) {
         >
           <figure className="film-tileset__frame">
             <img
-              src={img.src}
+              src={mediaReady ? img.src : undefined}
               alt={decorative ? '' : img.alt}
               loading={!decorative && i < EAGER_TILE_COUNT ? 'eager' : 'lazy'}
               decoding="async"
@@ -47,6 +68,7 @@ function TileGrid({ images, decorative = false }) {
 
 export default function FilmStrip() {
   const isMobile = useIsMobileStrip()
+  const mediaReady = useDoorIntroDone()
   const images = useMemo(
     () => buildFilmStripGallery(isMobile ? 'portrait' : 'desktop'),
     [isMobile],
@@ -57,8 +79,8 @@ export default function FilmStrip() {
       <div className="film-strip__perfs film-strip__perfs--top" aria-hidden="true" />
       <div className="film-strip__viewport">
         <div className="film-strip__track">
-          <TileGrid images={images} />
-          <TileGrid images={images} decorative />
+          <TileGrid images={images} mediaReady={mediaReady} />
+          <TileGrid images={images} decorative mediaReady={mediaReady} />
         </div>
       </div>
       <div className="film-strip__perfs film-strip__perfs--bottom" aria-hidden="true" />

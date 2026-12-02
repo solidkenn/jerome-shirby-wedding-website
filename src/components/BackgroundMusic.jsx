@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { backgroundMusic } from '../data/wedding.js'
-import { WEDDING_MUSIC_START } from '../lib/musicEvents.js'
+import { WEDDING_MUSIC_PRELOAD, WEDDING_MUSIC_START } from '../lib/musicEvents.js'
 import './BackgroundMusic.css'
 
 const PAUSED_KEY = 'wedding-music-paused'
@@ -21,6 +21,11 @@ function writePausedPreference(paused) {
   } catch {
     /* ignore */
   }
+}
+
+function ensureAudioLoad(audio) {
+  if (!audio || audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return
+  audio.load()
 }
 
 export default function BackgroundMusic() {
@@ -45,7 +50,7 @@ export default function BackgroundMusic() {
   const startFromDoor = useCallback(() => {
     setUnlocked(true)
     const audio = audioRef.current
-    if (audio) audio.load()
+    ensureAudioLoad(audio)
     if (readPausedPreference()) {
       setPaused(true)
       return
@@ -54,6 +59,17 @@ export default function BackgroundMusic() {
     writePausedPreference(false)
     syncPause(false)
   }, [syncPause])
+
+  const warmBuffer = useCallback(() => {
+    const audio = audioRef.current
+    if (!audio || unlocked) return
+    ensureAudioLoad(audio)
+  }, [unlocked])
+
+  useEffect(() => {
+    window.addEventListener(WEDDING_MUSIC_PRELOAD, warmBuffer)
+    return () => window.removeEventListener(WEDDING_MUSIC_PRELOAD, warmBuffer)
+  }, [warmBuffer])
 
   useEffect(() => {
     window.addEventListener(WEDDING_MUSIC_START, startFromDoor)
