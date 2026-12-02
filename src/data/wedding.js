@@ -281,7 +281,7 @@ export const entourage = {
   flowerGirls: ['Rianne Gerrica L. Chua'],
 }
 
-// Background music (public/music/). Use MP3 on the site — smaller and reliable on Vercel/mobile (FLAC ~19MB can error on deploy).
+// Background music file in public/music/ (MP3 keeps deploy size and mobile playback reasonable).
 const musicFile = "Elvis Presley - Can't Help Falling In Love.mp3"
 export const backgroundMusic = {
   src: `/music/${encodeURIComponent(musicFile)}`,
