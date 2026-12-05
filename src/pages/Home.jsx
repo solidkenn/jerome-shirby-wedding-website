@@ -40,8 +40,8 @@ export default function Home() {
             className="hero-couple-watch"
             src="/decor/couple-sitting-pointing.png"
             alt=""
-            width={1152}
-            height={864}
+            width={701}
+            height={620}
             decoding="async"
             draggable={false}
           />
