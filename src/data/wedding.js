@@ -15,7 +15,7 @@ export const couple = {
 // Local time of the ceremony. Month is 0-indexed (1 = February).
 export const weddingDate = new Date(2027, 1, 21, 14, 0, 0)
 
-export const rsvpDeadline = new Date(2026, 0, 4)
+export const rsvpDeadline = new Date(2027, 0, 4)
 
 /** Online RSVP form unlocks at local midnight on this date (month is 0-indexed). */
 export const rsvpOpensAt = new Date(2026, 11, 5)
@@ -101,7 +101,7 @@ export const dressCode = {
 
 export const rsvpInfo = {
   reserved:
-    'We have reserved your seat/s as indicated on your invitation. The favor of your reply is requested by the 4th of January.',
+    'We have reserved your seat/s as indicated on your invitation. The favor of your reply is requested by the 4th of January, 2027.',
   confirm:
     'Kindly confirm your attendance with any of the following individuals, with the names of your attending guests to assist us in arranging your seating. You may also RSVP online using the form on this website.',
   contacts: [
