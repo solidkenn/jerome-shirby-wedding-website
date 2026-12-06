@@ -69,6 +69,12 @@ The site tries `fetch` (CORS) first, then JSONP (`callback` parameter) if needed
 
 `doPost` rejects RSVPs when **Name** does not exactly match a row on **Guest List** (case-insensitive).
 
+On a successful RSVP, the script:
+
+- Appends a row to **RSVP Responses** and updates **Guest List** status when the email matches column B  
+- Sends a **confirmation email** when the guest provided an email (`replyTo` is `NOTIFY_EMAIL`); email is optional on the form  
+- Sends an **admin alert** to `NOTIFY_EMAIL`
+
 ## Redeploy after script changes
 
 If you change `doPost` / `doGet`, **Deploy → Manage deployments → New version** so the web app URL keeps working with the latest code.

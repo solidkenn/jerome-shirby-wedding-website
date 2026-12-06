@@ -123,8 +123,9 @@ export default function Rsvp() {
         next.name = 'Please select your name from the guest list suggestions.'
       }
     }
-    if (!form.email.trim()) next.email = 'Please enter your email.'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'That email does not look right.'
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      next.email = 'That email does not look right.'
+    }
     if (form.attending === 'yes' && rsvpEndpoint && partySizeLocked) {
       if (Number(form.guests) !== partyCap) {
         next.name = 'Please select your name again from the guest list.'
@@ -142,7 +143,7 @@ export default function Rsvp() {
     setStatus('sending')
     const payload = {
       name: listName || form.name.trim(),
-      email: form.email,
+      email: form.email.trim(),
       attending: form.attending,
       guests: form.guests,
       guestNames: form.attending === 'yes' ? (form.guestNames || []).slice(0, Math.max(0, Number(form.guests) - 1)) : [],
@@ -260,8 +261,8 @@ export default function Rsvp() {
                   </p>
                 )}
                 <p className="rsvp__intro-text">
-                  Please enter your first and last name, then select your name from the suggestions. Both your name
-                  and email address are required to complete your RSVP.
+                  Please enter your first and last name, then select your name from the suggestions. Email is optional
+                  if you do not have one; we will still receive your RSVP.
                 </p>
                 <p className="rsvp__intro-text">Kindly note that this invitation is intended for invited guests only.</p>
               </div>
@@ -320,7 +321,7 @@ export default function Rsvp() {
               </div>
 
               <div className="field">
-                <label htmlFor="email">Email address</label>
+                <label htmlFor="email">Email address (optional)</label>
                 <input
                   id="email"
                   name="email"
@@ -329,9 +330,12 @@ export default function Rsvp() {
                   value={form.email}
                   onChange={update}
                   aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
-                  placeholder="you@example.com"
+                  aria-describedby={errors.email ? 'email-error' : 'email-hint'}
+                  placeholder="you@example.com (optional)"
                 />
+                <p id="email-hint" className="field__hint">
+                  Leave blank if you do not use email. A confirmation cannot be sent without an address.
+                </p>
                 {errors.email && (
                   <p id="email-error" className="field__error">
                     {errors.email}

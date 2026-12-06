@@ -219,7 +219,16 @@ function doPost(e) {
     validatePayload(data);
     appendRow(data);
     markGuestRsvp(data);
-    if (NOTIFY_EMAIL) sendAdminNotification(data);
+    try {
+      sendGuestRsvpConfirmation(data);
+    } catch (mailErr) {
+      console.error('Guest confirmation email failed', mailErr);
+    }
+    try {
+      if (NOTIFY_EMAIL) sendAdminNotification(data);
+    } catch (mailErr) {
+      console.error('Admin notification email failed', mailErr);
+    }
     return json({ ok: true });
   } catch (err) {
     console.error(err);
@@ -260,7 +269,6 @@ function parsePayload(e) {
 
 function validatePayload(data) {
   if (!data.name || !String(data.name).trim()) throw new Error('Name is required');
-  if (!data.email || !String(data.email).trim()) throw new Error('Email is required');
   if (data.attending !== 'yes' && data.attending !== 'no') throw new Error('Invalid attending value');
 
   const onList = findGuestOnList(data.name);
@@ -313,18 +321,35 @@ function markGuestRsvp(data) {
   const lastRow = sheet.getLastRow();
   if (lastRow < 2) return;
 
-  const target = normalizeEmail(data.email);
+  const targetEmail = normalizeEmail(data.email);
+  const targetName = normalizeGuestName(data.name);
   const rows = sheet.getRange(2, 1, lastRow, 8).getValues();
   const now = new Date();
   const status = data.attending === 'yes' ? 'Yes' : 'No';
 
-  for (let i = 0; i < rows.length; i++) {
-    const rowEmail = normalizeEmail(rows[i][1]);
-    if (rowEmail && rowEmail === target) {
-      const rowNum = i + 2;
-      sheet.getRange(rowNum, 6).setValue(status);
-      sheet.getRange(rowNum, 7).setValue(now);
-      return;
+  const applyStatus = (rowNum) => {
+    sheet.getRange(rowNum, 6).setValue(status);
+    sheet.getRange(rowNum, 7).setValue(now);
+  };
+
+  if (targetEmail) {
+    for (let i = 0; i < rows.length; i++) {
+      const rowEmail = normalizeEmail(rows[i][1]);
+      if (rowEmail && rowEmail === targetEmail) {
+        applyStatus(i + 2);
+        return;
+      }
+    }
+  }
+
+  if (targetName) {
+    for (let i = 0; i < rows.length; i++) {
+      const rowName = String(rows[i][0] || '').trim();
+      if (!rowName) continue;
+      if (normalizeGuestName(rowName) === targetName) {
+        applyStatus(i + 2);
+        return;
+      }
     }
   }
 }
@@ -502,6 +527,163 @@ function buildGuestInvitationHtml(opts) {
 </html>`.trim();
 }
 
+/** ——— Guest RSVP confirmation ——— */
+
+function sendGuestRsvpConfirmation(data) {
+  const email = String(data.email || '').trim();
+  if (!email) return;
+
+  const attending = data.attending === 'yes';
+  const subject = attending
+    ? 'We received your RSVP — ' + COUPLE
+    : 'Thank you for your reply — ' + COUPLE;
+
+  const html = buildGuestRsvpConfirmationHtml(data);
+  const plain = buildGuestRsvpConfirmationPlain(data);
+
+  const opts = {
+    to: email,
+    subject: subject,
+    htmlBody: html,
+    body: plain,
+    name: COUPLE,
+  };
+  if (NOTIFY_EMAIL) opts.replyTo = NOTIFY_EMAIL;
+
+  MailApp.sendEmail(opts);
+}
+
+function buildGuestRsvpConfirmationHtml(data) {
+  const attending = data.attending === 'yes';
+  const firstName = escapeHtml(String(data.name || 'friend').split(/\s+/)[0]);
+  const detailsUrl = escapeHtml(String(SITE_URL).replace(/\/$/, '') + '/details');
+  const statusLabel = attending ? 'Joyfully accepts' : 'Regretfully declines';
+  const statusColor = attending ? COLORS.hunter : COLORS.muted;
+
+  let summary =
+    '<p style="margin:0 0 16px;font-size:15px;color:' +
+    COLORS.ink +
+    ';line-height:1.55;">Your response: <strong style="color:' +
+    statusColor +
+    ';">' +
+    statusLabel +
+    '</strong></p>';
+
+  if (attending) {
+    const guests = escapeHtml(String(data.guests));
+    const plusNames = Array.isArray(data.guestNames)
+      ? data.guestNames.map((s) => String(s).trim()).filter(Boolean)
+      : [];
+    summary +=
+      '<p style="margin:0 0 16px;font-size:15px;color:' +
+      COLORS.ink +
+      ';line-height:1.55;">Party size on file: <strong>' +
+      guests +
+      '</strong>' +
+      (guests === '1' ? ' guest' : ' guests') +
+      '.</p>';
+    if (plusNames.length) {
+      summary +=
+        '<p style="margin:0 0 16px;font-size:14px;color:' +
+        COLORS.muted +
+        ';line-height:1.5;">Names you shared: ' +
+        escapeHtml(plusNames.join(', ')) +
+        '.</p>';
+    }
+    summary +=
+      '<p style="margin:0 0 16px;font-size:15px;color:' +
+      COLORS.ink +
+      ';line-height:1.55;">We cannot wait to celebrate with you on ' +
+      escapeHtml(WEDDING_DATE) +
+      ' at ' +
+      escapeHtml(VENUE) +
+      '.</p>';
+  } else {
+    summary +=
+      '<p style="margin:0 0 16px;font-size:15px;color:' +
+      COLORS.ink +
+      ';line-height:1.55;">We are sorry you cannot join us, and we appreciate you letting us know. We hope to celebrate with you another time.</p>';
+  }
+
+  const lead = attending
+    ? 'Thank you — we have saved your RSVP. If anything changes, please contact us or RSVP again on the website.'
+    : 'Thank you for taking the time to respond.';
+
+  return `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background-color:${COLORS.cream};font-family:Georgia,'Times New Roman',serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${COLORS.cream};padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:${COLORS.ivory};border:1px solid ${COLORS.line};border-radius:14px;overflow:hidden;">
+          <tr>
+            <td style="background:linear-gradient(135deg, ${COLORS.hunterDeep} 0%, ${COLORS.hunter} 100%);padding:32px 24px;text-align:center;">
+              <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:${COLORS.sage};">RSVP received</p>
+              <h1 style="margin:0;font-size:28px;font-weight:normal;color:${COLORS.ivory};line-height:1.2;">${escapeHtml(COUPLE)}</h1>
+              <p style="margin:12px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:${COLORS.sageLight};">${escapeHtml(WEDDING_DATE)}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:6px;background:linear-gradient(90deg, ${COLORS.hunter}, ${COLORS.sage}, ${COLORS.merlot});font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="padding:28px 24px;font-family:Arial,Helvetica,sans-serif;">
+              <p style="margin:0 0 16px;font-size:16px;color:${COLORS.ink};line-height:1.55;">Dear ${firstName},</p>
+              ${summary}
+              <p style="margin:0 0 24px;font-size:14px;color:${COLORS.muted};line-height:1.5;">${escapeHtml(lead)}</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" align="center">
+                <tr>
+                  <td style="border-radius:999px;background:linear-gradient(135deg, ${COLORS.hunterDeep}, ${COLORS.hunter});">
+                    <a href="${detailsUrl}" style="display:inline-block;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:${COLORS.ivory};text-decoration:none;font-weight:600;">View details</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 24px 28px;text-align:center;border-top:1px solid ${COLORS.line};">
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:${COLORS.muted};">${escapeHtml(HASHTAG)}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`.trim();
+}
+
+function buildGuestRsvpConfirmationPlain(data) {
+  const attending = data.attending === 'yes';
+  const firstName = String(data.name || 'friend').split(/\s+/)[0];
+  const detailsUrl = String(SITE_URL).replace(/\/$/, '') + '/details';
+  const plus = Array.isArray(data.guestNames)
+    ? data.guestNames.map((s) => String(s).trim()).filter(Boolean).join(', ')
+    : '';
+
+  let text =
+    'Dear ' +
+    firstName +
+    ',\n\n' +
+    'Thank you — we have received your RSVP for the wedding of Jerome and Shirby.\n\n' +
+    'Response: ' +
+    (attending ? 'Joyfully accepts' : 'Regretfully declines') +
+    '\n';
+
+  if (attending) {
+    text += 'Party size: ' + data.guests + '\n';
+    if (plus) text += 'Names shared: ' + plus + '\n';
+    text += '\n' + WEDDING_DATE + ' · ' + VENUE + '\n';
+  } else {
+    text += '\nWe hope to celebrate with you another time.\n';
+  }
+
+  text += '\nCeremony and reception details:\n' + detailsUrl + '\n\n' + HASHTAG;
+  return text;
+}
+
 /** ——— Admin RSVP notification ——— */
 
 function sendAdminNotification(data) {
@@ -530,9 +712,13 @@ function buildAdminEmailHtml(data) {
     : [];
   const submitted = formatSubmittedAt(data.submittedAt);
 
+  const emailCell = String(data.email || '').trim()
+    ? `<a href="mailto:${escapeHtml(data.email)}" style="color:${COLORS.merlot};text-decoration:none;">${escapeHtml(data.email)}</a>`
+    : `<span style="color:${COLORS.muted};">(not provided)</span>`;
+
   const rows = [
     row('Guest name', escapeHtml(data.name)),
-    row('Email', `<a href="mailto:${escapeHtml(data.email)}" style="color:${COLORS.merlot};text-decoration:none;">${escapeHtml(data.email)}</a>`),
+    row('Email', emailCell),
     row('Response', `<span style="color:${statusColor};font-weight:600;">${statusLabel}</span>`),
   ];
 
@@ -611,7 +797,7 @@ function buildAdminEmailPlain(data) {
   let text =
     `New RSVP — ${COUPLE}\n` +
     `Name: ${data.name}\n` +
-    `Email: ${data.email}\n` +
+    `Email: ${String(data.email || '').trim() || '(not provided)'}\n` +
     `Attending: ${attending ? 'Yes' : 'No'}\n`;
   if (attending) text += `Guests: ${data.guests}\n`;
   if (plus) text += `Plus guests: ${plus}\n`;
