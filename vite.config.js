@@ -4,7 +4,10 @@ import { defineConfig, loadEnv } from 'vite'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const siteUrl = (env.VITE_SITE_URL || '').replace(/\/$/, '')
+  const siteUrl = (
+    env.VITE_SITE_URL ||
+    (mode === 'production' ? 'https://www.jeromeandshirby.com' : '')
+  ).replace(/\/$/, '')
 
   return {
     plugins: [
