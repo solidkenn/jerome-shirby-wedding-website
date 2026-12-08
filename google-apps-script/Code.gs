@@ -2,7 +2,7 @@ const SHEET_NAME = 'RSVP Responses';
 const GUEST_SHEET_NAME = 'Guest List';
 
 const NOTIFY_EMAIL = 'quinsynuptials@gmail.com';
-const SITE_URL = 'https://jerome-shirby-wedding-website.vercel.app';
+const SITE_URL = 'https://www.jeromeandshirby.com';
 
 const COUPLE = 'Jerome & Shirby';
 const WEDDING_DATE = 'Sunday, February 21, 2027';

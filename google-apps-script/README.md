@@ -46,7 +46,7 @@ Reload the spreadsheet. Use the **Wedding** menu:
 
 Emails include an **RSVP online** button linking to:
 
-`https://jerome-shirby-wedding-website.vercel.app/rsvp?name=…&email=…&guests=…&invite=…`
+`https://www.jeromeandshirby.com/rsvp?name=…&email=…&guests=…&invite=…`
 
 The website pre-fills the RSVP form from those query parameters.
 
