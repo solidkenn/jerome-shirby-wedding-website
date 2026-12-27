@@ -270,7 +270,7 @@ export const entourage = {
     'Mr. Kurtis D. Wong',
   ],
   bridesmaids: [
-    'Ms. Trisha Mae B. Quiñosa',
+    'Mrs. Trisha Mae B. Quiñosa',
     'Mrs. Rizalina Q. Au Yeung',
     'Ms. Riza Leera Q. Au Yeung',
     'Ms. Gemima Pearl O. Domingo',
